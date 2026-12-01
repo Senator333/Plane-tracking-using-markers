@@ -13,6 +13,17 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Документы Word
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+
+# Временные файлы Word (открытые документы создают их рядом)
+~$*.doc
+~$*.docx
+
 # Файлы IDE
 .idea/
 .vscode/
