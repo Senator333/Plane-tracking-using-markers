@@ -6,6 +6,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.pnp_core import run_single_test
 from src.markers import marker_corners_3d
+from results.results_to_csv import save_to_csv
 
 MARKER_SIZE = 50.0
 
@@ -76,6 +77,8 @@ configs = {'X (4 угла)': build_object_points(LAYOUT_X),
 num_tests = 1000
 noise_std = 0.5
 
+all_data = []
+
 for name, obj_pts in configs.items():
     print(f"\n--- Конфигурация {name} ({obj_pts.shape[0]} точек) ---")
     
@@ -91,7 +94,15 @@ for name, obj_pts in configs.items():
         result = run_single_test(obj_pts, roll, pitch, yaw, tx, ty, tz, noise_std)
         
         if result['status'] == 'ok':
+            result['layout'] = name
+            result['roll'] = roll
+            result['pitch'] = pitch
+            result['yaw'] = yaw
+            result['tx'] = tx
+            result['ty'] = ty
+            result['tz'] = tz
             results.append(result)
+            all_data.append(result)
 
     success_rate = len(results) / num_tests * 100
     print(f"Успешных: {len(results)}/{num_tests} ({success_rate:.1f}%)")
@@ -106,3 +117,5 @@ for name, obj_pts in configs.items():
         print(f"Репроекц. ошибка: ср={np.mean(reproj_errors):.4f} px, макс={np.max(reproj_errors):.4f} px")
     else:
         print("Ни один тест не прошёл успешно!")
+
+save_to_csv(all_data, 'results/data.csv')

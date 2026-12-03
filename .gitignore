@@ -24,6 +24,8 @@ htmlcov/
 ~$*.doc
 ~$*.docx
 
+*.csv
+
 # Файлы IDE
 .idea/
 .vscode/
