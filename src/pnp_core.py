@@ -1,9 +1,8 @@
 import numpy as np
 import cv2
 from .camera import K, DIST, W, H, euler_to_rotation_matrix
-from .markers import object_points
 
-def run_single_test(roll, pitch, yaw, tx, ty, tz, noise_std = 0.5):
+def run_single_test(object_points, roll, pitch, yaw, tx, ty, tz, noise_std = 0.5):
 
     R_true = euler_to_rotation_matrix(roll, pitch, yaw)
     tvec_true = np.array([[tx], [ty], [tz]], dtype=np.float64)
@@ -46,12 +45,13 @@ def run_single_test(roll, pitch, yaw, tx, ty, tz, noise_std = 0.5):
             'max_reproj_error': max_reprojection_error}
 
 if __name__ == '__main__':
+    from .markers import object_points
 
-    result = run_single_test(0, 0, 0, 0, 0, 600, noise_std=0.5)
+    result = run_single_test(object_points, 0, 0, 0, 0, 0, 600, noise_std=0.5)
     print("Тест 1 (базовый):", result)
 
-    result = run_single_test(10, 5, 0, 50, 0, 600, noise_std=0.5)
+    result = run_single_test(object_points, 10, 5, 0, 50, 0, 600, noise_std=0.5)
     print("Тест 2 (с наклоном):", result)
 
-    result = run_single_test(20, 20, 0, 200, 100, 600, noise_std=0.5)
+    result = run_single_test(object_points, 20, 20, 0, 200, 100, 600, noise_std=0.5)
     print("Тест 3 (за кадром):", result)
