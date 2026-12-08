@@ -26,6 +26,8 @@ htmlcov/
 
 *.csv
 
+*.png
+
 # Файлы IDE
 .idea/
 .vscode/
