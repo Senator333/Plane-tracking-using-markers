@@ -30,6 +30,12 @@ def save_distances_to_csv(results, pairs_names, distances_3d, FX, filename='resu
             'translation_error': r['translation_error'],
             'reproj_error': r['reproj_error'],
             'max_reproj_error': r['max_reproj_error'],
+            'u_cm': r['u_cm'],
+            'v_cm': r['v_cm'],
+            'du_cm': r['du_cm'],
+            'dv_cm': r['dv_cm'],
+            'theta_deg': r['theta_deg'],
+            'dtheta': r['dtheta']
         }
 
         for idx, name in enumerate(pairs_names):
