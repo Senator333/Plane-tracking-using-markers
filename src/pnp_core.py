@@ -38,7 +38,8 @@ def run_single_test(object_points, roll, pitch, yaw, tx, ty, tz, noise_std=0.5):
             'angle_error': angle_error_deg,
             'translation_error': translation_error,
             'reproj_error': np.mean(pointwise_errors),
-            'max_reproj_error': np.max(pointwise_errors)}
+            'max_reproj_error': np.max(pointwise_errors),
+            'image_points': image_points_noisy}
 
 if __name__ == '__main__':
     from .markers import object_points
