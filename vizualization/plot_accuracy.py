@@ -7,11 +7,6 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.markers import LAYOUT
 
-
-# ============================================================================
-# ПАРАМЕТРЫ ВИЗУАЛИЗАЦИИ
-# ============================================================================
-
 CONTOUR_LEVELS = [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.5, 3.0, 4.0, 5.0]  # Уровни точности (мм)
 COLOR_MAP = 'RdYlGn_r'   # Цветовая карта (красный=плохо, зелёный=хорошо)
 
@@ -19,10 +14,6 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CSV_PATH = os.path.join(PROJECT_ROOT, 'results', 'accuracy_map.csv')
 OUTPUT_PATH = os.path.join(PROJECT_ROOT, 'results', 'renders', 'accuracy_map.png')
-
-# ============================================================================
-# ФУНКЦИИ
-# ============================================================================
 
 def load_accuracy_map(csv_path):
     """Загружает карту точности из CSV."""
@@ -90,11 +81,6 @@ def plot_accuracy_map(X, Y, accuracy_map, filename=OUTPUT_PATH):
     print(f"Визуализация сохранена: {filename}")
     
     plt.show()
-
-
-# ============================================================================
-# ОСНОВНОЙ БЛОК
-# ============================================================================
 
 if __name__ == '__main__':
     # Загружаем карту точности
